@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: crypto-price-bot
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      POST_INTERVAL_MINUTES: "30"
