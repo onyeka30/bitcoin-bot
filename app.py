@@ -150,10 +150,12 @@ def health():
     """Health check"""
     return {"status": "healthy"}, 200
 
-if __name__ == "__main__":
-    # Start the scheduler
+def start_app():
+    """Start the application"""
     bot.start_scheduler()
-    
-    # Start Flask app
+    return app
+
+if __name__ == "__main__":
+    bot.start_scheduler()
     port = int(os.environ.get("PORT", 10000))
     app.run(host='0.0.0.0', port=port)
