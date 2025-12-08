@@ -3,9 +3,9 @@ services:
     name: bitcoin-price-bot
     env: python
     plan: free
-    region: oregon  # or singapore, frankfurt
+    region: oregon
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn bot:app
+    startCommand: gunicorn app:app
     envVars:
       - key: TWITTER_API_KEY
         sync: false
