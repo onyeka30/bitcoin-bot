@@ -1,9 +1,20 @@
 services:
   - type: web
-    name: crypto-price-bot
+    name: bitcoin-price-bot
     env: python
     plan: free
+    region: oregon  # or singapore, frankfurt
     buildCommand: pip install -r requirements.txt
-    startCommand: python main.py
+    startCommand: gunicorn bot:app
     envVars:
-      POST_INTERVAL_MINUTES: "30"
+      - key: TWITTER_API_KEY
+        sync: false
+      - key: TWITTER_API_SECRET
+        sync: false
+      - key: TWITTER_ACCESS_TOKEN
+        sync: false
+      - key: TWITTER_ACCESS_TOKEN_SECRET
+        sync: false
+      - key: TWITTER_BEARER_TOKEN
+        sync: false
+    autoDeploy: true
